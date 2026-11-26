@@ -59,6 +59,7 @@ Syncs 🎥 device albums ("everything shot with this device").
 - Rules live in `DEVICES` at the top of the script, keyed by album name without the prefix: exact EXIF camera `models` and/or `filename_prefixes`
 - Filename rules exist because some devices' videos carry no make/model in Immich (DJI Neo 2: only the photos have model `FC9470`; everything from the DJI Fly app is named `dji_fly_*`, the 4K clips it renders are `compose_video_*`, and the phone screen recordings made while flying are `Screen_Recording_*` — any screen recording matches, so non-drone ones would be pulled in too). The Osmo Mobile/Mimo files are `DJI_<date>_...` and are deliberately not matched
 - Adds missing assets only (never removes); sets description if empty; albums with the prefix but no rule are skipped
+- Optional `tag` rule: puts that Immich tag on every asset in the album, photos and videos (DJI Neo 2 → `drone`); the tag is created if missing
 - To add a device: create the `🎥 Name` album in Immich, add a `"Name": {...}` entry to `DEVICES`
 - **Skill:** `/photos-update-devices`
 

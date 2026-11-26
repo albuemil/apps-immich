@@ -6,6 +6,13 @@ Versioning: `personal-vMAJOR.MINOR.PATCH` (independent from upstream plugin vers
 
 ---
 
+## personal-v1.5.0 — 2026-11-26
+
+### Added
+- `update_device_albums.py`: optional per-device `tag` rule that tags every asset in the device album; DJI Neo 2 assets get `drone`
+
+---
+
 ## personal-v1.4.0 — 2026-10-07
 
 ### Added

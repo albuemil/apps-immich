@@ -5,7 +5,8 @@ Update device albums in Immich.
 Albums prefixed with 🎥 collect everything shot with one device.
 For each album, finds all assets matching that device's rules (camera
 model and/or original filename prefix) and adds any missing ones.
-No new albums are created.
+No new albums are created. Devices with a `tag` rule also get that tag
+on every asset in their album (photos and videos).
 
 Album name format: 🎥 Device  (e.g. 🎥 DJI Neo 2)
 
@@ -37,6 +38,7 @@ DEVICE_PREFIX = "🎥"
 # Album name (without prefix) -> how to recognise that device's files.
 #   models:            exact EXIF camera model(s)
 #   filename_prefixes: original filename starts with (case-insensitive)
+#   tag:               optional Immich tag put on every asset in the album
 DEVICES = {
     "DJI Neo 2": {
         "models": ["FC9470"],
@@ -44,6 +46,7 @@ DEVICES = {
         # DJI_<date>_...); compose_video_*: 4K clips the DJI Fly app renders;
         # Screen_Recording_*: phone screen recordings of the live view while flying
         "filename_prefixes": ["dji_fly_", "compose_video_", "screen_recording_"],
+        "tag": "drone",
     },
 }
 
@@ -105,6 +108,23 @@ async def add_assets(client: httpx.AsyncClient, album_id: str, asset_ids: list[s
     return added
 
 
+async def tag_assets(client: httpx.AsyncClient, tag: str, asset_ids: list[str]) -> int:
+    # PUT /api/tags upserts, so the tag is created on first use
+    resp = await client.put(f"{BASE_URL}/api/tags", json={"tags": [tag]})
+    resp.raise_for_status()
+    tag_id = resp.json()[0]["id"]
+    tagged = 0
+    for i in range(0, len(asset_ids), 100):
+        batch = asset_ids[i: i + 100]
+        resp = await client.put(
+            f"{BASE_URL}/api/tags/{tag_id}/assets", json={"ids": batch}
+        )
+        resp.raise_for_status()
+        # already-tagged assets come back as success=false (duplicate)
+        tagged += sum(1 for r in resp.json() if r.get("success"))
+    return tagged
+
+
 async def set_description(client: httpx.AsyncClient, album_id: str, desc: str) -> None:
     resp = await client.patch(
         f"{BASE_URL}/api/albums/{album_id}", json={"description": desc}
@@ -123,6 +143,7 @@ async def main() -> None:
         print(f"Found {len(albums)} device albums\n")
 
         total_added = 0
+        total_tagged = 0
 
         for album in albums:
             album_id = album["id"]
@@ -156,12 +177,18 @@ async def main() -> None:
                 print(f"  added {added} assets")
                 total_added += added
 
+            tag = rules.get("tag")
+            if tag:
+                tagged = await tag_assets(client, tag, list(current | matched))
+                print(f"  tagged '{tag}': {tagged} new")
+                total_tagged += tagged
+
             if not album.get("description"):
                 desc = f"Everything shot with the {display}."
                 await set_description(client, album_id, desc)
                 print(f"  description set: '{desc}'")
 
-    print(f"\nDone. Total added: {total_added}")
+    print(f"\nDone. Total added: {total_added}  tagged: {total_tagged}")
 
 
 if __name__ == "__main__":
