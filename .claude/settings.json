@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__immich__list_albums",
+      "mcp__immich__get_album",
+      "mcp__immich__get_asset_info",
+      "mcp__immich__get_asset_thumbnail",
+      "mcp__immich__get_thumbnails_batch",
+      "mcp__immich__get_map_markers",
+      "mcp__immich__get_statistics",
+      "mcp__immich__get_server_version",
+      "mcp__immich__ping",
+      "mcp__immich__search_metadata",
+      "mcp__immich__search_smart",
+      "mcp__immich__search_people",
+      "mcp__immich__list_people",
+      "mcp__immich__get_person",
+      "mcp__immich__get_person_thumbnail",
+      "mcp__immich__get_asset_faces",
+      "mcp__immich__list_shared_links",
+      "mcp__immich__get_duplicates",
+      "mcp__immich__get_connection_info"
+    ]
+  },
+  "disabledMcpjsonServers": ["firefly"]
+}

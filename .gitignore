@@ -21,3 +21,7 @@ ipm/
 start-mcp.sh
 mcp-server.log
 .venv-test/
+
+# Run output from user_scripts (logs and reports) — never committed.
+/*_log.json
+/*_report.json
