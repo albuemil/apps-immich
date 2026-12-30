@@ -90,7 +90,7 @@ GRANT ALL ON SCHEMA public TO postgres;
 docker compose -f /root/docker-projects/immich/docker-compose.yml up -d
 ```
 
-Open `http://10.198.5.100:2283` and verify login and albums.
+Open `http://10.198.20.10:2283` and verify login and albums.
 
 ---
 

@@ -30,7 +30,7 @@ Credentials and shortcuts set in `~/.bashrc`:
 
 ```bash
 export IMMICH_API_KEY="..."
-export IMMICH_BASE_URL="http://10.198.5.100:2283"
+export IMMICH_BASE_URL="http://10.198.20.10:2283"
 alias cd_claude="cd /mnt/d/Work/Claude"
 ```
 
